@@ -1,0 +1,52 @@
+<section class="request-details">
+  <a class="back-link" routerLink="/service-requests">← Back to service requests</a>
+
+  @if (loading()) {
+    <p class="state-card" role="status">Loading service request...</p>
+  } @else if (error()) {
+    <p class="state-card error" role="alert">{{ error() }}</p>
+  } @else if (!request()) {
+    <div class="state-card">
+      <h1>Service request not found</h1>
+      <p>The request may have been removed or the link may be incorrect.</p>
+    </div>
+  } @else {
+    <article class="details-card">
+      <header class="details-heading">
+        <div>
+          <p class="eyebrow">{{ request()!.requestId }}</p>
+          <h1>{{ request()!.title }}</h1>
+          <p class="category">{{ request()!.category }}</p>
+        </div>
+        <div class="badges" aria-label="Request status and priority">
+          <span [class]="'status ' + statusClass(request()!.status)">
+            {{ request()!.status }}
+          </span>
+          <span [class]="'priority ' + priorityClass(request()!.priority)">
+            {{ request()!.priority }} priority
+          </span>
+        </div>
+      </header>
+
+      <section class="description-section" aria-labelledby="description-heading">
+        <h2 id="description-heading">Description</h2>
+        <p>{{ request()!.description }}</p>
+      </section>
+
+      <dl class="request-metadata">
+        <div>
+          <dt>Requested by</dt>
+          <dd>{{ request()!.requestedBy }}</dd>
+        </div>
+        <div>
+          <dt>Assigned to</dt>
+          <dd>{{ request()!.assignedTo || 'Unassigned' }}</dd>
+        </div>
+        <div>
+          <dt>Created</dt>
+          <dd>{{ request()!.createdAt | date:'mediumDate' }}</dd>
+        </div>
+      </dl>
+    </article>
+  }
+</section>

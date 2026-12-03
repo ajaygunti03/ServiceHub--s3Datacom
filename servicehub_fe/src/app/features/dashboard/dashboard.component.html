@@ -1,0 +1,537 @@
+<section class="dashboard">
+
+  <!-- Dashboard Heading -->
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">OVERVIEW</p>
+
+      <h1>{{ pageTitle() }} {{count()}}</h1>
+      <button class="btn btn-primary btn-sm" (click)="increment()">Increment</button>
+      <p class="page-description">
+        {{ pageDescription() }}
+      </p>
+    </div>
+
+    <button class="primary-button" type="button" data-bs-toggle="modal" data-bs-target="#createRequestModal"
+      (click)="createRequest()">
+      + Create Request
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <section class="summary-grid" aria-label="Request summary">
+
+    <article class="summary-card">
+      <div class="card-topline">
+        <span>Open Requests</span>
+        <span class="metric-icon green">↗</span>
+      </div>
+
+      <p class="metric-value">{{ openRequests() }}</p>
+      <p class="metric-note">Requests waiting for action</p>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-topline">
+        <span>In Progress</span>
+        <span class="metric-icon blue">◷</span>
+      </div>
+
+      <p class="metric-value">{{ inProgressRequests() }}</p>
+      <p class="metric-note">Currently being handled</p>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-topline">
+        <span>Resolved</span>
+        <span class="metric-icon purple">✓</span>
+      </div>
+
+      <p class="metric-value">{{ resolvedRequests() }}</p>
+      <p class="metric-note">Successfully completed</p>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-topline">
+        <span>High Priority</span>
+        <span class="metric-icon orange">!</span>
+      </div>
+
+      <p class="metric-value">{{ highPriorityRequests() }}</p>
+      <p class="metric-note">Require immediate attention</p>
+    </article>
+
+  </section>
+
+  <!-- Recent Service Requests -->
+  <section class="content-card">
+
+    <div class="section-heading">
+      <div>
+        <h2>Recent Service Requests</h2>
+        <p>Latest requests submitted by your team</p>
+      </div>
+
+      <a class="text-link" href="javascript:void(0)" (click)="viewAllRequests()">
+        View all requests →
+      </a>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="request-filters">
+
+      <input type="search" class="search-input" placeholder="Search ID, title, category or assignee"
+        aria-label="Search service requests" [ngModel]="searchText()" (ngModelChange)="onSearchChange($event)">
+
+      <select class="status-select" aria-label="Filter by status" [ngModel]="selectedStatus()"
+        (ngModelChange)="onStatusChange($event)">
+
+        <option value="All">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Waiting">Waiting</option>
+
+      </select>
+
+      <button type="button" class="secondary-button" (click)="clearFilters()">
+        Clear Filters
+      </button>
+
+    </div>
+
+    <!-- Requests Table -->
+    <!-- <div class="table-wrapper">
+      <table>
+
+        <thead>
+          <tr>
+            <th scope="col">Request ID</th>
+            <th scope="col">Request Title</th>
+            <th scope="col">Category</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Status</th>
+            <th scope="col">Assigned To</th>
+            <th scope="col"></th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (request of serviceRequests(); track request.requestId) {
+          <tr>
+            <td class="request-id">
+              <a [routerLink]="['/service-requests', request.id]">
+                {{ request.requestId }}
+              </a>
+            </td>
+
+            <td>{{ request.title }}</td>
+            <td>{{ request.category }}</td>
+
+            <td>
+              <span class="priority" [class]="'priority ' + getPriorityClass(request.priority)">
+                {{ request.priority }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status" [class]="'status ' + getStatusClass(request.status)">
+                {{ request.status }}
+              </span>
+            </td>
+
+            <td>{{ request.assignedTo }}</td>
+            <td>
+              <button class="btn btn-info" type="button" data-bs-toggle="modal" data-bs-target="#UpdateRequestModal"
+                (click)="updateRequest(request)">Update</button>
+            </td>
+            <td>
+              <button class="btn btn-danger" (click)="deleteRequest(request.id)">delete</button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6" class="empty-message">
+              No service requests found.
+            </td>
+          </tr>
+          }
+
+        </tbody>
+      </table>
+    </div> -->
+    @if (actionError()) {
+    <p class="text-danger" role="alert">{{ actionError() }}</p>
+    }
+
+    <app-service-requests [serviceRequests]="filteredRequests()" (editRequested)="updateRequest($event)"
+      (deleteRequested)="deleteRequest($event)"></app-service-requests>
+  </section>
+
+  <!-- Requests by Category -->
+  <section class="bottom-grid">
+
+    <article class="content-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Requests by Category</h2>
+          <p>Illustrative distribution</p>
+        </div>
+      </div>
+
+      @for (category of requestCategories(); track category.name) {
+
+      <div class="category-row">
+        <span>{{ category.name }}</span>
+        <strong>{{ category.percentage }}%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div [class]="'progress-fill ' + category.cssClass" [style.width.%]="category.percentage">
+        </div>
+      </div>
+
+      }
+
+    </article>
+
+    <!-- Team Availability -->
+    <article class="content-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Team Availability</h2>
+          <p>Sample support team status</p>
+        </div>
+      </div>
+
+      @for (member of teamMembers(); track member.initials) {
+
+      <div class="team-member">
+
+        <span [class]="'member-avatar ' + member.avatarClass">
+          {{ member.initials }}
+        </span>
+
+        <div class="member-info">
+          <strong>{{ member.name }}</strong>
+          <span>{{ member.role }}</span>
+        </div>
+
+        <span class="availability" [class.available]="member.availability === 'Available'"
+          [class.busy]="member.availability === 'Busy'">
+          {{ member.availability }}
+        </span>
+
+      </div>
+
+      }
+
+    </article>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    {{ footerText() }}
+  </footer>
+
+</section>
+<!-- Modal -->
+<div class="modal fade" id="createRequestModal" tabindex="-1" aria-labelledby="createRequestModal" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">
+          Create Service Request
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <form [formGroup]="serviceRequestForm" (ngSubmit)="onSubmit()">
+
+          <div class="row">
+
+            <!-- Request ID -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Request ID</label>
+              <input type="text" class="form-control" formControlName="requestId" placeholder="{{ requestId }}" readonly
+                [value]="requestId">
+
+              @if (f['requestId'].touched && f['requestId'].invalid) {
+              <small class="text-danger">Request ID is required</small>
+              }
+            </div>
+
+            <!-- Title -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-control" formControlName="title" placeholder="Enter request title">
+
+              @if (f['title'].touched && f['title'].invalid) {
+              <small class="text-danger">
+                Title is required (minimum 5 characters)
+              </small>
+              }
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Category</label>
+              <select class="form-select" formControlName="category">
+                <option value="">Select Category</option>
+                @for (category of categories; track category) {
+                <option [value]="category">{{ category }}</option>
+                }
+              </select>
+
+              @if (f['category'].touched && f['category'].invalid) {
+              <small class="text-danger">Select a category</small>
+              }
+            </div>
+
+            <!-- Priority -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Priority</label>
+              <select class="form-select" formControlName="priority">
+                @for (priority of priorities; track priority) {
+                <option [value]="priority">{{ priority }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Status</label>
+              <select class="form-select" formControlName="status">
+                @for (status of statuses; track status) {
+                <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Assigned To -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Assigned To</label>
+              <input type="text" class="form-control" formControlName="assignedTo" placeholder="Enter support agent">
+            </div>
+
+            <!-- Requested By -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Requested By</label>
+              <input type="text" class="form-control" formControlName="requestedBy" placeholder="Enter employee name">
+
+              @if (f['requestedBy'].touched && f['requestedBy'].invalid) {
+              <small class="text-danger">
+                Requested By is required
+              </small>
+              }
+            </div>
+
+            <!-- Created At -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Created Date</label>
+              <input type="date" class="form-control" formControlName="createdAt">
+            </div>
+
+            <!-- Description -->
+            <div class="col-12 mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="4" formControlName="description"
+                placeholder="Describe your service request">
+              </textarea>
+
+              @if (f['description'].touched && f['description'].invalid) {
+              <small class="text-danger">
+                Description is required (minimum 10 characters)
+              </small>
+              }
+            </div>
+
+          </div>
+
+          @if (createError()) {
+          <p class="text-danger" role="alert">{{ createError() }}</p>
+          }
+
+          <!-- Modal Footer / Form Actions -->
+          <div class="modal-footer px-0 pb-0">
+
+            <button type="button" class="btn btn-secondary" (click)="onReset()">
+              Reset
+            </button>
+
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary">
+              Submit Request
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- model for update -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="UpdateRequestModal" tabindex="-1" aria-labelledby="UpdateRequestModal" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">
+          Update Service Request
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <form [formGroup]="serviceRequestForm" (ngSubmit)="onUpdateRequest()">
+
+          <div class="row">
+
+            <!-- Request ID -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Request ID</label>
+              <input type="text" class="form-control" formControlName="requestId" readonly>
+
+              @if (f['requestId'].touched && f['requestId'].invalid) {
+              <small class="text-danger">Request ID is required</small>
+              }
+            </div>
+
+            <!-- Title -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-control" formControlName="title" placeholder="Enter request title">
+
+              @if (f['title'].touched && f['title'].invalid) {
+              <small class="text-danger">
+                Title is required (minimum 5 characters)
+              </small>
+              }
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Category</label>
+              <select class="form-select" formControlName="category">
+                <option value="">Select Category</option>
+                @for (category of categories; track category) {
+                <option [value]="category">{{ category }}</option>
+                }
+              </select>
+
+              @if (f['category'].touched && f['category'].invalid) {
+              <small class="text-danger">Select a category</small>
+              }
+            </div>
+
+            <!-- Priority -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Priority</label>
+              <select class="form-select" formControlName="priority">
+                @for (priority of priorities; track priority) {
+                <option [value]="priority">{{ priority }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Status</label>
+              <select class="form-select" formControlName="status">
+                @for (status of statuses; track status) {
+                <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Assigned To -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Assigned To</label>
+              <input type="text" class="form-control" formControlName="assignedTo" placeholder="Enter support agent">
+            </div>
+
+            <!-- Requested By -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Requested By</label>
+              <input type="text" class="form-control" formControlName="requestedBy" placeholder="Enter employee name">
+
+              @if (f['requestedBy'].touched && f['requestedBy'].invalid) {
+              <small class="text-danger">
+                Requested By is required
+              </small>
+              }
+            </div>
+
+            <!-- Created At -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Created Date</label>
+              <input type="date" class="form-control" formControlName="createdAt">
+            </div>
+
+            <!-- Description -->
+            <div class="col-12 mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="4" formControlName="description"
+                placeholder="Describe your service request">
+              </textarea>
+
+              @if (f['description'].touched && f['description'].invalid) {
+              <small class="text-danger">
+                Description is required (minimum 10 characters)
+              </small>
+              }
+            </div>
+
+          </div>
+
+          @if (updateError()) {
+          <p class="text-danger" role="alert">{{ updateError() }}</p>
+          }
+
+          <!-- Modal Footer / Form Actions -->
+          <div class="modal-footer px-0 pb-0">
+
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary">
+              Update Request
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

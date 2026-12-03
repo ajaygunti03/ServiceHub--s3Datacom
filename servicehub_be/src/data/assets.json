@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1001,
+    "assetTag": "AST-LAP-001",
+    "name": "Dell Latitude 5450",
+    "category": "Laptop",
+    "manufacturer": "Dell",
+    "assignedTo": "Ravi Kumar",
+    "department": "Development",
+    "purchaseDate": "2025-01-15",
+    "warrantyExpiry": "2028-01-14",
+    "status": "Assigned"
+  },
+  {
+    "id": 1002,
+    "assetTag": "AST-MON-002",
+    "name": "HP E24 G5 Monitor",
+    "category": "Monitor",
+    "manufacturer": "HP",
+    "assignedTo": "Priya Sharma",
+    "department": "Finance",
+    "purchaseDate": "2024-06-10",
+    "warrantyExpiry": "2027-06-09",
+    "status": "Assigned"
+  },
+  {
+    "id": 1003,
+    "assetTag": "AST-LAP-003",
+    "name": "Lenovo ThinkPad E14",
+    "category": "Laptop",
+    "manufacturer": "Lenovo",
+    "assignedTo": "",
+    "department": "IT Support",
+    "purchaseDate": "2024-03-20",
+    "warrantyExpiry": "2027-03-19",
+    "status": "Available"
+  },
+  {
+    "id": 1004,
+    "assetTag": "AST-PRN-004",
+    "name": "HP LaserJet Pro",
+    "category": "Printer",
+    "manufacturer": "HP",
+    "assignedTo": "Admin Team",
+    "department": "Administration",
+    "purchaseDate": "2023-02-01",
+    "warrantyExpiry": "2026-02-01",
+    "status": "Maintenance"
+  },
+  {
+    "id": 1005,
+    "assetTag": "AST-MOB-005",
+    "name": "Samsung Galaxy S25",
+    "category": "Mobile",
+    "manufacturer": "Samsung",
+    "assignedTo": "Arjun Reddy",
+    "department": "Sales",
+    "purchaseDate": "2025-04-05",
+    "warrantyExpiry": "2027-04-04",
+    "status": "Assigned"
+  }
+]

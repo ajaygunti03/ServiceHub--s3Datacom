@@ -1,0 +1,70 @@
+<div class="table-wrapper">
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Request ID</th>
+        <th scope="col">Request Title</th>
+        <th scope="col">Category</th>
+        <th scope="col">Priority</th>
+        <th scope="col">Status</th>
+        <th scope="col">Assigned To</th>
+        <th scope="col"></th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @if (loading()) {
+      <tr>
+        <td colspan="8">Loading service requests...</td>
+      </tr>
+      } @else if (error()) {
+      <tr>
+        <td colspan="8" role="alert">{{ error() }}</td>
+      </tr>
+      } @else {
+      @for (request of requests(); track request.id) {
+      <tr>
+        <td class="request-id">
+          <a [routerLink]="['/service-requests', request.id]">
+            {{ request.requestId }}
+          </a>
+        </td>
+
+        <td>{{ request.title }}</td>
+        <td>{{ request.category }}</td>
+
+        <td>
+          <span [class]="'priority ' + priorityClass(request.priority)">
+            {{ request.priority }}
+          </span>
+        </td>
+
+        <td>
+          <span [class]="'status ' + statusClass(request.status)">
+            {{ request.status }}
+          </span>
+        </td>
+
+        <td>{{ request.assignedTo || 'Unassigned' }}</td>
+        <td>
+          <button class="btn btn-info" type="button" data-bs-toggle="modal" data-bs-target="#UpdateRequestModal"
+            (click)="onEdit(request)">Update</button>
+        </td>
+        <td>
+          <button class="btn btn-danger" type="button" (click)="onDelete(request.id)">Delete</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="8" class="empty-message">
+          No service requests found.
+        </td>
+      </tr>
+      }
+      }
+
+    </tbody>
+  </table>
+</div>

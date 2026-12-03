@@ -1,0 +1,18 @@
+<header class="topbar">
+  <a class="brand" routerLink="/dashboard" aria-label="ServiceHub home">ServiceHub</a>
+
+  <nav class="top-navigation" aria-label="Main navigation">
+    <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a class="nav-link" routerLink="/service-requests" routerLinkActive="active">Service Requests</a>
+    <a class="nav-link" routerLink="/about" routerLinkActive="active">About</a>
+  </nav>
+
+  <div class="header-actions">
+    <label class="search-label" for="global-search">Search</label>
+    <input id="global-search" class="global-search" type="search" placeholder="Search ServiceHub">
+    <div class="user-profile" aria-label="Signed in as Alex Morgan">
+      <span class="avatar">AM</span>
+      <span class="user-name">Alex Morgan</span>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,100 @@
+<section class="assets-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">INVENTORY</p>
+      <h1>Assets</h1>
+      <p class="page-description">Track company equipment and its assignment status.</p>
+    </div>
+    <span class="inventory-count">
+      {{ totalAssets() }} {{ totalAssets() === 1 ? 'asset' : 'assets' }} in inventory
+    </span>
+  </header>
+
+  <section class="summary-grid" aria-label="Asset summary">
+    <article class="summary-card">
+      <span class="summary-label">Total assets</span>
+      <strong class="summary-value">{{ totalAssets() }}</strong>
+      <span class="summary-note">Across all categories</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Assigned</span>
+      <strong class="summary-value assigned-value">{{ assignedAssets() }}</strong>
+      <span class="summary-note">Currently in use</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Available</span>
+      <strong class="summary-value available-value">{{ availableAssets() }}</strong>
+      <span class="summary-note">Ready to be assigned</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Maintenance</span>
+      <strong class="summary-value maintenance-value">{{ maintenanceAssets() }}</strong>
+      <span class="summary-note">Requires attention</span>
+    </article>
+  </section>
+
+  <section class="inventory-card" aria-labelledby="inventory-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="inventory-title">Asset inventory</h2>
+        <p>Equipment registered in your organization</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Asset</th>
+            <th scope="col">Asset tag</th>
+            <th scope="col">Category</th>
+            <th scope="col">Assigned to</th>
+            <th scope="col">Department</th>
+            <th scope="col">Warranty expiry</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (error()) {
+            <tr>
+              <td colspan="7" role="alert">{{ error() }}</td>
+            </tr>
+          } @else if (loading()) {
+            <tr>
+              <td colspan="7">Loading assets...</td>
+            </tr>
+          } @else {
+            @for (asset of assets(); track asset.id) {
+              <tr>
+                <td>
+                  <span class="asset-name">{{ asset.name }}</span>
+                  <span class="asset-manufacturer">{{ asset.manufacturer }}</span>
+                </td>
+                <td class="asset-tag">{{ asset.assetTag }}</td>
+                <td>{{ asset.category }}</td>
+                <td>
+                  @if (asset.assignedTo) {
+                    {{ asset.assignedTo }}
+                  } @else {
+                    <span class="unassigned">Unassigned</span>
+                  }
+                </td>
+                <td>{{ asset.department }}</td>
+                <td>{{ asset.warrantyExpiry | date:'MMM d, y' }}</td>
+                <td>
+                  <span [class]="'status ' + statusClass(asset.status)">
+                    {{ asset.status }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7">No assets found.</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

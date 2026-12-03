@@ -1,0 +1,215 @@
+
+[
+  {
+    "id": 1,
+    "projectCode": "PRJ-1001",
+    "name": "Network Infrastructure Upgrade",
+    "description": "Upgrade company routers, switches and Wi-Fi infrastructure to improve network speed, connectivity and reliability.",
+    "manager": "Raj Kumar",
+    "team": "Network Team",
+    "priority": "High",
+    "status": "In Progress",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-30",
+    "progress": 40,
+    "image": "images/network.jpg",
+    "workflow": [
+      {"title": "Requirement Identification", "description": "Identify network problems reported by employees.", "status": "Completed"},
+      {"title": "Network Assessment", "description": "Inspect existing routers and network coverage.", "status": "Completed"},
+      {"title": "Project Planning", "description": "Finalize budget and project timeline.", "status": "Completed"},
+      {"title": "Equipment Procurement", "description": "Purchase new routers and switches.", "status": "In Progress"},
+      {"title": "Installation and Configuration", "description": "Install new equipment and configure the network.", "status": "Pending"},
+      {"title": "Testing and Validation", "description": "Test Wi-Fi speed and network coverage.", "status": "Pending"},
+      {"title": "Project Closure", "description": "Document results and close the project.", "status": "Pending"}
+    ],
+    "tasks": [
+      {"task": "Purchase new routers", "assignedTo": "Priya", "dueDate": "2026-12-15", "status": "In Progress"},
+      {"task": "Install new routers", "assignedTo": "Network Team", "dueDate": "2026-12-20", "status": "Pending"}
+    ],
+    "serviceRequests": [
+      {"requestId": "SR-101", "issue": "Office Wi-Fi is slow", "status": "Resolved"},
+      {"requestId": "SR-102", "issue": "Wi-Fi disconnecting", "status": "Resolved"},
+      {"requestId": "SR-103", "issue": "Poor network coverage", "status": "In Progress"}
+    ],
+    "activityHistory": [
+      {"date": "2026-12-10", "activity": "Equipment procurement started", "user": "Priya"},
+      {"date": "2026-12-08", "activity": "Project planning completed", "user": "Raj Kumar"},
+      {"date": "2026-12-06", "activity": "Network assessment completed", "user": "Anil"},
+      {"date": "2026-12-01", "activity": "Project created", "user": "Raj Kumar"}
+    ]
+  },
+  {
+    "id": 2,
+    "projectCode": "PRJ-1002",
+    "name": "IT Asset Management",
+    "description": "Develop a centralized system to track, manage and monitor company IT assets.",
+    "manager": "Priya Sharma",
+    "team": "IT Support Team",
+    "priority": "Medium",
+    "status": "Planned",
+    "startDate": "2026-12-15",
+    "endDate": "2027-01-31",
+    "progress": 0,
+    "image": "images/assets.jpg",
+    "workflow": [
+      {"title": "Asset Requirements", "description": "Identify company asset management requirements.", "status": "Pending"},
+      {"title": "Asset Audit", "description": "Collect existing hardware and software details.", "status": "Pending"},
+      {"title": "System Planning", "description": "Plan the centralized asset management system.", "status": "Pending"},
+      {"title": "System Development", "description": "Develop asset registration and tracking features.", "status": "Pending"},
+      {"title": "Asset Integration", "description": "Connect existing company asset records.", "status": "Pending"},
+      {"title": "Testing", "description": "Validate asset tracking and reporting.", "status": "Pending"},
+      {"title": "Project Closure", "description": "Deploy the system and document results.", "status": "Pending"}
+    ],
+    "tasks": [
+      {"task": "Prepare asset inventory", "assignedTo": "IT Support", "dueDate": "2026-12-20", "status": "Pending"},
+      {"task": "Finalize system requirements", "assignedTo": "Priya", "dueDate": "2026-12-25", "status": "Pending"}
+    ],
+    "serviceRequests": [
+      {"requestId": "SR-104", "issue": "Laptop asset details missing", "status": "In Progress"},
+      {"requestId": "SR-105", "issue": "Monitor allocation request", "status": "Pending"}
+    ],
+    "activityHistory": [
+      {"date": "2026-12-15", "activity": "Project created", "user": "Priya Sharma"}
+    ]
+  },
+  {
+    "id": 3,
+    "projectCode": "PRJ-1003",
+    "name": "Cybersecurity Implementation",
+    "description": "Implement antivirus, endpoint protection and security monitoring across company devices.",
+    "manager": "Amit Singh",
+    "team": "Security Team",
+    "priority": "Critical",
+    "status": "In Progress",
+    "startDate": "2026-11-01",
+    "endDate": "2027-01-15",
+    "progress": 70,
+    "image": "images/security.jpg",
+    "workflow": [
+      {"title": "Security Requirements", "description": "Identify security risks and requirements.", "status": "Completed"},
+      {"title": "Security Assessment", "description": "Review existing systems for vulnerabilities.", "status": "Completed"},
+      {"title": "Security Planning", "description": "Prepare security implementation strategy.", "status": "Completed"},
+      {"title": "Software Procurement", "description": "Acquire antivirus and endpoint protection tools.", "status": "Completed"},
+      {"title": "Security Installation", "description": "Install security software on company devices.", "status": "In Progress"},
+      {"title": "Security Testing", "description": "Validate protection and monitoring.", "status": "Pending"},
+      {"title": "Project Closure", "description": "Complete security documentation.", "status": "Pending"}
+    ],
+    "tasks": [
+      {"task": "Install antivirus software", "assignedTo": "Security Team", "dueDate": "2026-12-15", "status": "Completed"},
+      {"task": "Configure endpoint protection", "assignedTo": "Amit", "dueDate": "2026-12-22", "status": "In Progress"}
+    ],
+    "serviceRequests": [
+      {"requestId": "SR-106", "issue": "Suspicious login activity", "status": "Resolved"},
+      {"requestId": "SR-107", "issue": "Antivirus installation request", "status": "In Progress"}
+    ],
+    "activityHistory": [
+      {"date": "2026-12-10", "activity": "Endpoint protection configuration started", "user": "Amit"},
+      {"date": "2026-12-05", "activity": "Security assessment completed", "user": "Security Team"}
+    ]
+  },
+  {
+    "id": 4,
+    "projectCode": "PRJ-1004",
+    "name": "Employee Onboarding System",
+    "description": "Automate employee onboarding, laptop allocation, email creation and system access.",
+    "manager": "Sneha Reddy",
+    "team": "HR & IT Team",
+    "priority": "Medium",
+    "status": "Completed",
+    "startDate": "2026-09-01",
+    "endDate": "2026-11-20",
+    "progress": 100,
+    "image": "images/onboarding.jpg",
+    "workflow": [
+      {"title": "Requirement Identification", "description": "Collect onboarding requirements.", "status": "Completed"},
+      {"title": "Process Analysis", "description": "Review existing onboarding activities.", "status": "Completed"},
+      {"title": "System Planning", "description": "Plan onboarding automation.", "status": "Completed"},
+      {"title": "System Development", "description": "Develop onboarding workflows.", "status": "Completed"},
+      {"title": "IT Integration", "description": "Integrate laptop and email allocation.", "status": "Completed"},
+      {"title": "Testing and Validation", "description": "Test the employee onboarding process.", "status": "Completed"},
+      {"title": "Project Closure", "description": "Deploy and document the completed system.", "status": "Completed"}
+    ],
+    "tasks": [
+      {"task": "Automate email creation", "assignedTo": "IT Team", "dueDate": "2026-11-10", "status": "Completed"},
+      {"task": "Configure laptop allocation", "assignedTo": "HR Team", "dueDate": "2026-11-15", "status": "Completed"}
+    ],
+    "serviceRequests": [
+      {"requestId": "SR-108", "issue": "New employee laptop setup", "status": "Resolved"},
+      {"requestId": "SR-109", "issue": "Employee email creation", "status": "Resolved"}
+    ],
+    "activityHistory": [
+      {"date": "2026-11-20", "activity": "Project completed", "user": "Sneha Reddy"},
+      {"date": "2026-11-15", "activity": "Testing completed", "user": "IT Team"}
+    ]
+  },
+  {
+    "id": 5,
+    "projectCode": "PRJ-1005",
+    "name": "Cloud Migration",
+    "description": "Migrate company applications, databases and infrastructure to a secure cloud platform.",
+    "manager": "Vikram Rao",
+    "team": "Cloud Team",
+    "priority": "High",
+    "status": "In Progress",
+    "startDate": "2026-11-10",
+    "endDate": "2027-02-20",
+    "progress": 45,
+    "image": "images/cloud.jpg",
+    "workflow": [
+      {"title": "Requirement Identification", "description": "Identify applications for cloud migration.", "status": "Completed"},
+      {"title": "Infrastructure Assessment", "description": "Evaluate current servers and databases.", "status": "Completed"},
+      {"title": "Cloud Planning", "description": "Select cloud architecture and migration plan.", "status": "Completed"},
+      {"title": "Cloud Setup", "description": "Configure cloud infrastructure.", "status": "In Progress"},
+      {"title": "Data Migration", "description": "Move applications and databases to cloud.", "status": "Pending"},
+      {"title": "Testing and Validation", "description": "Validate migrated applications.", "status": "Pending"},
+      {"title": "Project Closure", "description": "Complete deployment and documentation.", "status": "Pending"}
+    ],
+    "tasks": [
+      {"task": "Configure cloud environment", "assignedTo": "Cloud Team", "dueDate": "2026-12-20", "status": "In Progress"},
+      {"task": "Migrate database", "assignedTo": "Vikram", "dueDate": "2027-01-10", "status": "Pending"}
+    ],
+    "serviceRequests": [
+      {"requestId": "SR-110", "issue": "Cloud access request", "status": "Resolved"},
+      {"requestId": "SR-111", "issue": "Application migration support", "status": "In Progress"}
+    ],
+    "activityHistory": [
+      {"date": "2026-12-01", "activity": "Cloud environment configuration started", "user": "Vikram Rao"},
+      {"date": "2026-11-20", "activity": "Cloud planning completed", "user": "Cloud Team"}
+    ]
+  },
+  {
+    "id": 6,
+    "projectCode": "PRJ-1006",
+    "name": "Helpdesk Portal Enhancement",
+    "description": "Improve service request tracking, notifications and IT support workflows.",
+    "manager": "Anita Desai",
+    "team": "Development Team",
+    "priority": "High",
+    "status": "On Hold",
+    "startDate": "2026-11-01",
+    "endDate": "2027-01-30",
+    "progress": 25,
+    "image": "images/helpdesk.jpg",
+    "workflow": [
+      {"title": "Requirement Identification", "description": "Identify helpdesk improvement requirements.", "status": "Completed"},
+      {"title": "Current System Analysis", "description": "Analyze existing support workflows.", "status": "Completed"},
+      {"title": "UI and System Planning", "description": "Prepare portal enhancement design.", "status": "In Progress"},
+      {"title": "Feature Development", "description": "Develop request tracking and notifications.", "status": "Pending"},
+      {"title": "System Integration", "description": "Integrate portal with service request data.", "status": "Pending"},
+      {"title": "Testing and Validation", "description": "Test the enhanced helpdesk portal.", "status": "Pending"},
+      {"title": "Project Closure", "description": "Deploy the updated portal.", "status": "Pending"}
+    ],
+    "tasks": [
+      {"task": "Design request tracking page", "assignedTo": "Development Team", "dueDate": "2026-12-20", "status": "In Progress"},
+      {"task": "Develop notification feature", "assignedTo": "Anita", "dueDate": "2027-01-05", "status": "Pending"}
+    ],
+    "serviceRequests": [
+      {"requestId": "SR-112", "issue": "Request tracking improvement", "status": "In Progress"},
+      {"requestId": "SR-113", "issue": "Notification issue", "status": "Pending"}
+    ],
+    "activityHistory": [
+      {"date": "2026-12-01", "activity": "Project placed on hold", "user": "Anita Desai"},
+      {"date": "2026-11-15", "activity": "Current system analysis completed", "user": "Development Team"}
+    ]
+  }
+]

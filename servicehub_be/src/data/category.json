@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Network",
+        "percentage": 40,
+        "cssClass": "network-fill"
+    },
+    {
+        "name": "Hardware",
+        "percentage": 25,
+        "cssClass": "hardware-fill"
+    },
+    {
+        "name": "Software",
+        "percentage": 20,
+        "cssClass": "software-fill"
+    },
+    {
+        "name": "Access Management",
+        "percentage": 15,
+        "cssClass": "access-fill"
+    }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "initials": "RK",
+    "name": "Ravi Kumar",
+    "role": "Network Support",
+    "availability": "Available",
+    "avatarClass": "avatar-green"
+  },
+  {
+    "initials": "AS",
+    "name": "Anil Sharma",
+    "role": "Application Support",
+    "availability": "Busy",
+    "avatarClass": "avatar-blue"
+  },
+  {
+    "initials": "PR",
+    "name": "Priya Reddy",
+    "role": "Hardware Support",
+    "availability": "Available",
+    "avatarClass": "avatar-purple"
+  }
+]

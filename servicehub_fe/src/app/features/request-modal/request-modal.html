@@ -1,0 +1,33 @@
+<p>request-modal works!</p>
+@if (isVisible()) {
+
+<div class="modal-overlay">
+
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" [attr.aria-label]="title()">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    {{ title() }}
+                </h5>
+
+                <button type="button" class="btn-close" aria-label="Close" (click)="hide()">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <ng-content></ng-content>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+}
